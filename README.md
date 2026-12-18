@@ -1,141 +1,29 @@
-<div align="center">
+# Adityajyoti Kar (Adi)
 
-# Adi
+16 · Systems, compilers, and numerical computing · India  
+Contact: [kar323834@gmail.com](mailto:kar323834@gmail.com)
 
-<img src="https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&weight=500&size=20&pause=1500&color=36BCF7&center=true&vCenter=true&width=560&height=40&lines=CS;Math%2C+then+code;India" alt="typing animation" />
+I work mostly below the high-level API layer: debugging middle-end compiler passes, reading array/runtime internals, and implementing math and systems primitives from scratch to see where idealized models break on real hardware.
 
-[![GitHub](https://img.shields.io/badge/GitHub-GiTaDi--CrEaTe-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/GiTaDi-CrEaTe)
-[![Email](https://img.shields.io/badge/Email-adityajyotikar01%40gmail.com-D14836?style=flat-square&logo=gmail&logoColor=white)](mailto:kar323834@gmail.com)
+## Open Source
 
-</div>
+### LLVM (`llvm/llvm-project`)
+Middle-end IR passes (`VectorCombine`, `LoopLoadElim`, `AssumeBundleBuilder`), focusing on poison/UB semantics and miscompilation bugs:
+- **Merged:** [#237571](https://github.com/llvm/llvm-project/pull/237571): fix miscompilation in `VectorCombine::shrinkPhiOfShuffles` when mask selects poison
+- **Open:** [#239315](https://github.com/llvm/llvm-project/pull/239315) (div/rem UB guard in `foldSelectShuffle`, approved), [#239998](https://github.com/llvm/llvm-project/pull/239998) (vector splitting reductions), [#239652](https://github.com/llvm/llvm-project/pull/239652) (`LoopLoadElim` alias checking across non-header PHIs), [#237309](https://github.com/llvm/llvm-project/pull/237309) (`AssumeBundleBuilder` offset alignment)
 
-<br>
+### pandas & Apache Arrow
+- **Merged:** [pandas#71952](https://github.com/pandas-dev/pandas/pull/71952): mask `np.nan` in `FloatingArray` when initialized from sequences with strings (filed [pandas#71918](https://github.com/pandas-dev/pandas/issues/71918))
+- **Merged:** [pandas#65647](https://github.com/pandas-dev/pandas/pull/65647): `to_parquet` / `read_parquet` `uuid.UUID` round-trip test through PyArrow, which uncovered [apache/arrow#50312](https://github.com/apache/arrow/issues/50312) (Python 3.14 `FIXED_LEN_BYTE_ARRAY` -> `UUID` cast regression, later fixed upstream)
+- **Open:** [pandas#66110](https://github.com/pandas-dev/pandas/pull/66110): `to_numeric` `NaN`/`NA` mask sync with `dtype_backend` (approved, milestoned for 3.2)
 
-I work on the theoretical foundations of computer science — algorithms, linear algebra, probability, and machine learning and I build things by deriving them, not by importing them. If a problem can be solved by calling `.fit()`, I'd rather first understand what's happening inside the call.
+## Selected Projects
 
-<br>
+- **[aero-kv](https://github.com/GiTaDi-CrEaTe/aero-kv):** Sharded in-memory KV engine in Go with CRC32-framed WAL durability, snapshot compaction, O(1) LRU eviction, and Redis RESP2/RESP3 protocol support.
+- **[obsidian-proxy](https://github.com/GiTaDi-CrEaTe/obsidian-proxy):** Layer 7 reverse proxy and load balancer in Go with active health checks and weighted round-robin routing.
+- **[MIT-OCW-Portfolio](https://github.com/GiTaDi-CrEaTe/MIT-OCW-Portfolio):** From-scratch Python/NumPy implementations across six MIT OCW subjects, stress-testing numerical stability, conditioning, finite-difference cancellation, and Bayesian misspecification against ground truth.
+- **[Compressing-Convolutional-Neural-Networks-for-Offline-Educational-Deployment](https://github.com/GiTaDi-CrEaTe/Compressing-Convolutional-Neural-Networks-for-Offline-Educational-Deployment):** Controlled study of magnitude pruning (70% sparsity) and INT8 TFLite quantization on MNIST (224.9 KB FP32 -> 61.8 KB INT8 at 98.78% test accuracy).
 
-## Currently building — [MIT-OCW-Portfolio](https://github.com/GiTaDi-CrEaTe/MIT-OCW-Portfolio)
+## Tools
 
-A self-directed study through six MIT OpenCourseWare subjects discrete math, linear algebra, algorithms, probability, machine learning, and AI search where every core algorithm is implemented from first principles: **NumPy only**
-
-Why build it this way:
-
-- **A library call proves you can use a tool. A from-scratch implementation proves you understand what the tool is doing.** Writing backpropagation by hand means deriving every gradient via the chain rule not trusting autograd to get it right.
-- **Every script verifies itself against ground truth**, not just "the output looks reasonable." The neural net's hand-derived gradients are checked against finite-difference approximation. The from scratch SVD is checked against `numpy.linalg`. Dijkstra is checked against brute-force relaxation. A* is checked against Dijkstra for optimality while counting the nodes it saves.
-- **The proof is in numbers, not adjectives** — e.g. a linear classifier fails at 54.7% accuracy on a task a 2-hidden-layer network solves at 100%, demonstrating *why* non-linearity matters instead of asserting it.
-
-<br>
-
-## Open source — pandas / Apache Arrow
-
-[![pandas PR merged](https://img.shields.io/badge/pandas--dev%2Fpandas-%2365647_merged-2ea44f?style=flat-square&logo=pandas&logoColor=white)](https://github.com/pandas-dev/pandas/pull/65647)
-[![Arrow issue fixed](https://img.shields.io/badge/apache%2Farrow-%2350312_fixed-2ea44f?style=flat-square&logo=apachespark&logoColor=white)](https://github.com/apache/arrow/issues/50312)
-
-Added a test verifying that `to_parquet` / `read_parquet` correctly round-trips `uuid.UUID` objects through PyArrow. While iterating on it across review rounds, the test surfaced a real regression: on Python 3.14 / nightly builds, PyArrow was failing to cast `FIXED_LEN_BYTE_ARRAY` data back into `UUID` objects, silently returning raw bytes instead. Traced it to PyArrow's `pandas_compat` casting layer, filed [apache/arrow#50312](https://github.com/apache/arrow/issues/50312) with a minimal repro, and the fix was merged upstream a few weeks later — closing the loop from "this test looks flaky" to "found and reported an actual upstream bug."
-
-<br>
-
-## Engineering Stack
-
-**Languages**  
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white)
-![C](https://img.shields.io/badge/C-A8B9CC?style=flat-square&logo=c&logoColor=black)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
-![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-336791?style=flat-square&logo=postgresql&logoColor=white)
-
-**AI, Math & Data Science**  
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white)
-![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?style=flat-square&logo=scipy&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=flat-square&logo=tensorflow&logoColor=white)
-![Keras](https://img.shields.io/badge/Keras-D00000?style=flat-square&logo=keras&logoColor=white)
-![Hugging Face](https://img.shields.io/badge/Hugging_Face-FFD21E?style=flat-square&logo=huggingface&logoColor=black)
-![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white)
-![Matplotlib](https://img.shields.io/badge/Matplotlib-11557c?style=flat-square&logo=python&logoColor=white)
-![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white)
-![Apache Spark](https://img.shields.io/badge/Apache_Spark-E25A1C?style=flat-square&logo=apachespark&logoColor=white)
-
-**Backend & Databases**  
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white)
-![Django](https://img.shields.io/badge/Django-092E20?style=flat-square&logo=django&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-43853D?style=flat-square&logo=node.js&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=flat-square&logo=mongodb&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-07405E?style=flat-square&logo=sqlite&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
-![Apache Kafka](https://img.shields.io/badge/Apache_Kafka-231F20?style=flat-square&logo=apachekafka&logoColor=white)
-
-**Systems, DevOps & Architecture**  
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
-![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?style=flat-square&logo=ubuntu&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)
-![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonaws&logoColor=white)
-![Google Cloud](https://img.shields.io/badge/Google_Cloud-4285F4?style=flat-square&logo=googlecloud&logoColor=white)
-![Azure](https://img.shields.io/badge/Azure-0089D6?style=flat-square&logo=microsoftazure&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
-![Nginx](https://img.shields.io/badge/Nginx-009639?style=flat-square&logo=nginx&logoColor=white)
-![Vim](https://img.shields.io/badge/Vim-019733?style=flat-square&logo=vim&logoColor=white)
-![Tmux](https://img.shields.io/badge/Tmux-1BB91F?style=flat-square&logo=tmux&logoColor=white)
-
-<br>
-
-## Philosophy
-
-> Show, don't tell. If I can't derive it, I can't claim to understand it. If the code can't be checked against ground truth, it isn't proof of anything.
-
-<br>
-
-## Activity & Analytics
-
-<p align="center">
-  <em>"Price is what you pay. Value is what you get."</em><br>
-  <em>"Code is ink; documentation is the footnote."</em>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Lines_of_Code-1.06M+-2ea44f?style=flat-square&logo=github&logoColor=white" alt="Lines of Code" />
-</p>
-
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=GiTaDi-CrEaTe&show_icons=true&theme=radical&hide_border=true" alt="GitHub Stats" />
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=GiTaDi-CrEaTe&theme=radical&hide_border=true" alt="GitHub Streak" />
-</p>
-
-<p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=GiTaDi-CrEaTe&bg_color=0D1117&color=36BCF7&line=36BCF7&point=FFFFFF&area=true&hide_border=true" alt="Activity Graph" />
-</p>
-
----
-
-### GitHub Trophies
-
-<p align="center">
-  <a href="https://github.com/ryo-ma/github-profile-trophy">
-    <img src="https://github-profile-trophy.vercel.app/?username=GiTaDi-CrEaTe&theme=radical&no-frame=true&no-bg=true&margin-w=15" alt="Trophies" />
-  </a>
-</p>
-
----
-
-### Contribution City & Snake
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/GiTaDi-CrEaTe/GiTaDi-CrEaTe/main/profile-3d-contrib/profile-night-view.svg" alt="3D Graph" />
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GiTaDi-CrEaTe/GiTaDi-CrEaTe/output/github-contribution-grid-snake-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/GiTaDi-CrEaTe/GiTaDi-CrEaTe/output/github-contribution-grid-snake.svg">
-    <img alt="GitHub Contribution Grid Snake" src="https://raw.githubusercontent.com/GiTaDi-CrEaTe/GiTaDi-CrEaTe/output/github-contribution-grid-snake.svg">
-  </picture>
-</p>
+`C++` · `LLVM IR` · `Python` · `Go` · `NumPy` · `CMake` · `Linux` · `Git`
