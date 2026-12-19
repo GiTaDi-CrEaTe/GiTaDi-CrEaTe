@@ -2,9 +2,13 @@
 
 I'm a student interested in computer science, especially algorithms, numerical computing, and software systems. I like understanding why an implementation works, where its assumptions fail, and how to test the difference.
 
-[GitHub](https://github.com/GiTaDi-CrEaTe) · [Selected projects](#selected-work) · [Open-source contributions](#selected-contributions) · [Interactive portfolio](./index.html)
+[GitHub](https://github.com/GiTaDi-CrEaTe) · [Selected projects](#selected-work) · [Open-source contributions](#selected-contributions) · [Portfolio site source](./public/index.html) · [Deployment instructions](./DEPLOY.md)
 
 ---
+
+## Interactive portfolio
+
+A separate portfolio page includes searchable project cards, category filters, expandable technical notes, and a light/dark theme switch. The source is in [`public/index.html`](./public/index.html). To publish it, select **GitHub Actions** under **Settings → Pages** and follow the [deployment guide](./DEPLOY.md).
 
 ## Current focus
 
