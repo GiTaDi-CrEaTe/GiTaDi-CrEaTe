@@ -38,9 +38,14 @@ Added a test verifying that `to_parquet` / `read_parquet` correctly round-trips 
 
 ### Summary (as of 2026-12-19)
 
-**24 PRs** across 6 repos (**8 merged**: 3 in LLVM/pandas, 3 collaborative in `ReasonOrbit`, 2 in own repo `repo-bleed`; **5 open**; **11 closed without merge**) and **5 issues**.
+**22 PRs across 5 repos** (**6 merged**: 3 in LLVM/pandas, 3 collaborative in `ReasonOrbit`; **5 open**; **11 closed without merge**) and **5 issues**.
 
-### `llvm/llvm-project` (5 PRs)
+**Filter on GitHub:** [All PRs (22)](https://github.com/pulls?q=is%3Apr+author%3AGiTaDi-CrEaTe+-user%3AGiTaDi-CrEaTe) · [Open (5)](https://github.com/pulls?q=is%3Apr+author%3AGiTaDi-CrEaTe+-user%3AGiTaDi-CrEaTe+is%3Aopen) · [Merged (6)](https://github.com/pulls?q=is%3Apr+author%3AGiTaDi-CrEaTe+-user%3AGiTaDi-CrEaTe+is%3Amerged) · [Closed unmerged (11)](https://github.com/pulls?q=is%3Apr+author%3AGiTaDi-CrEaTe+-user%3AGiTaDi-CrEaTe+is%3Aunmerged+is%3Aclosed) · [Issues (5)](https://github.com/issues?q=is%3Aissue+author%3AGiTaDi-CrEaTe+-user%3AGiTaDi-CrEaTe)
+
+**By repo:** [llvm/llvm-project](https://github.com/pulls?q=is%3Apr+author%3AGiTaDi-CrEaTe+repo%3Allvm%2Fllvm-project) · [pandas-dev/pandas](https://github.com/pulls?q=is%3Apr+author%3AGiTaDi-CrEaTe+repo%3Apandas-dev%2Fpandas) · [scikit-learn/scikit-learn](https://github.com/pulls?q=is%3Apr+author%3AGiTaDi-CrEaTe+repo%3Ascikit-learn%2Fscikit-learn) · [whanyu1212/QuantRL-Lab](https://github.com/pulls?q=is%3Apr+author%3AGiTaDi-CrEaTe+repo%3Awhanyu1212%2FQuantRL-Lab) · [mrskashifali/ReasonOrbit](https://github.com/pulls?q=is%3Apr+author%3AGiTaDi-CrEaTe+repo%3Amrskashifali%2FReasonOrbit)
+
+<details open>
+<summary><b>llvm/llvm-project — 5 PRs (1 merged, 4 open)</b></summary>
 
 | PR | Status | What I did | What went wrong | Mistake made (closed w/o merge) |
 |---|---|---|---|---|
@@ -50,7 +55,10 @@ Added a test verifying that `to_parquet` / `read_parquet` correctly round-trips 
 | [llvm#239652](https://github.com/llvm/llvm-project/pull/239652) — `[LoopLoadElim] Ensure intervening stores through non-header PHIs are alias checked` | **Open** (`2026-11-06`, updated `2026-12-17`). CI green (`8` success, `1` skipped; `buildkite/libcxx-ci` success). `mergeable: true` / `clean`. No approvals (no active review requests). | Changed `LoadEliminationForLoop` to match `RuntimePointerChecking` entries by `Instruction *` via `LAI.getInstructionsForAccess(...)` instead of raw `Value *`, removed dead `getLoadPtr()`, and added `memcheck-phi.ll` (`+126/-31`, 2 files, 1 commit `7633e6bf1c`; fixes `#239477`). | `kazutakahirata` asked to remove unused `getLoadPtr` (`2026-11-06`, done), then (`2026-11-08`) posted an LLM-found C reproducer that returned `0` instead of `1` at `-O2` with the PR applied and asked to fix an inaccurate PR description (referenced nonexistent `LoopLoadElimination::findPointersWrittenOnForwardingPath` instead of `LoadEliminationForLoop::...`). On `2026-11-09` `kazutakahirata` stepped away ("I don't have bandwidth to see this review through. Please seek an appropriate maintainer. That said, I am not 100% sure the PR description accurately reflects the patch proper."). Author updated the patch/description and pinged `@fhahn @nikic` (`2026-12-05`); no reply since. | — |
 | [llvm#239998](https://github.com/llvm/llvm-project/pull/239998) — `[VectorCombine] Handle vector splitting reduction patterns in foldShuffleChainsToReduce` | **Open** (`2026-11-07`, updated `2026-12-18`). **CI failing**: `Build and Test macOS arm64` failed (`6` success, `1` skipped, `1` failure; `buildkite/libcxx-ci` success). `mergeable: true` / `unstable`. No approvals. | Dropped the `FVT->getNumElements() < 2` rejection and added `normalizeSingleSourceShuffle()` (with `createUnaryMask`, `commute()`, and rollback) plus baseline and regression tests (`+306/-4`, 2 files, 2 commits `28471263a7`, `b8f24d9b6d`; fixes `#239991`). | `RKSimon` (`2026-11-21`) reminded author to ping reviewers; `ParkHanbum` (`2026-11-25`) asked to normalize single-source shuffles instead of generalizing `GetSingleSource` everywhere (done `2026-12-05`), then (`2026-12-07`) asked to deduplicate `SaveShuffle()` and share `commute()`/`createUnaryMask()` (posting a ChatGPT-assisted snippet); `RKSimon` (`2026-12-07`) asked to put baseline tests as the first commit. Author pushed both commits on `2026-12-18`, but `Build and Test macOS arm64` failed (no failed step reported in Actions API metadata), both review threads remain unresolved, and no reply was posted. | — |
 
-### `pandas-dev/pandas` (9 PRs)
+</details>
+
+<details open>
+<summary><b>pandas-dev/pandas — 9 PRs (2 merged, 1 open, 6 closed w/o merge)</b></summary>
 
 | PR | Status | What I did | What went wrong | Mistake made (closed w/o merge) |
 |---|---|---|---|---|
@@ -64,7 +72,10 @@ Added a test verifying that `to_parquet` / `read_parquet` correctly round-trips 
 | [pandas#66344](https://github.com/pandas-dev/pandas/pull/66344) — `BUG: Fix parallel read_csv divergence with low_memory=False and EmptyDataError (#66259)` | **Closed without merge** (`2026-08-11` by `jbrockmendel`: "closed by #66686+#66691"). `CONFLICTING`. | Wrapped `TextFileReader` init in `_read_csv_parallel` with `try/except EmptyDataError` and disabled parallel parsing for `low_memory=False` / `dtype_backend == "pyarrow"` (`+37/-1`, 2 files). | `jbrockmendel` (`2026-07-17`) pointed out the check duplicated line 509, an import wasn't at the top of the file, and the `StringIO` test didn't exercise the parallel path because `_can_parallelize_csv` returned `False` for `StringIO`. `jbrockmendel` merged `#66686` and `#66691` instead. | Added a redundant guard already present on line 509, misplaced an import, and wrote a `StringIO` test that never executed the code path it claimed to test (left unresolved until maintainer fixed `#66259` in `#66686` + `#66691`). |
 | [pandas#71952](https://github.com/pandas-dev/pandas/pull/71952) — `BUG: Mask np.nan in FloatingArray when initialized from sequence with strings (GH#71918)` | **Merged** (`2026-12-15` by `jbrockmendel`, approved `2026-12-15`). | Synchronized the validity mask in `_coerce_to_data_and_mask` (`numeric.py` / `floating.py`) for `np.nan` from string-containing sequences, plus tests and `v3.2.0.rst` entry (`+73/-12`, 5 files, 7 commits; fixes `#71918`). | One `CHANGES_REQUESTED` review from `jbrockmendel` (`2026-11-16`) asking to move string casting earlier to reuse `np.isnan(values)`; subsequent commits also fixed object-array regressions and a spurious float32 invalid-cast warning before merge. (PR body checked "I did **not** use AI to develop this pull request.") | — |
 
-### `scikit-learn/scikit-learn` (3 PRs)
+</details>
+
+<details>
+<summary><b>scikit-learn/scikit-learn — 3 PRs (3 closed w/o merge)</b></summary>
 
 | PR | Status | What I did | What went wrong | Mistake made (closed w/o merge) |
 |---|---|---|---|---|
@@ -72,14 +83,20 @@ Added a test verifying that `to_parquet` / `read_parquet` correctly round-trips 
 | [scikit-learn#34033](https://github.com/scikit-learn/scikit-learn/pull/34033) — ENH: OpenMP heuristic for LogisticRegression (`#32162`) | **Closed without merge** (`2026-05-18`). | Added an `X.shape[0] >= 100_000` OpenMP threading heuristic for `lbfgs`/`newton-cg`/`newton-cholesky` in `sklearn/linear_model/_logistic.py` (`+11/-3`, with `# pragma: no cover` to pass Codecov), while also carrying commit `28cb1f51` (`doc/metadata_routing.rst`, `+33/-0`) from PR `#34020`. | `CI:Linter failure` label added on open; `virchan` (MEMBER) closed it and applied `spam`, stating "#32162 requires no action at this point", flagging the unrelated `metadata_routing.rst` changes as appearing "generated using automated tooling, and were not carefully reviewed before submission", and citing the Automated Contributions Policy and Code of Conduct. Cross-referenced later in `#34252`. | Opened a PR on an issue needing no action, failed to branch cleanly from `main` (leaking PR `#34020`'s `doc/metadata_routing.rst` commit), added `# pragma: no cover` to satisfy Codecov, and submitted unreviewed changes flagged as `spam`. |
 | [scikit-learn#34034](https://github.com/scikit-learn/scikit-learn/pull/34034) — TST: RBF kernel numerical gradient check (`#26502`) | **Closed without merge** (`2026-05-18`). | Added `test_rbf_gradient_numerical_check` using `scipy.optimize.approx_fprime` in `sklearn/gaussian_process/tests/test_kernels.py` (`+45/-0`) and a towncrier entry (`+1/-0`, 4 commits). | `CI:Linter failure` label added on open (follow-up commits removed a duplicate import and fixed changelog location/format); `virchan` (MEMBER) closed it: "#26502 is still under discussion to determine how to resolve the issue. With that said, I'm closing this PR." Cross-referenced later in `#34252`. | Submitted a PR claiming `Resolves #26502` before maintainers decided how to resolve the issue. |
 
-### `whanyu1212/QuantRL-Lab` (2 PRs)
+</details>
+
+<details>
+<summary><b>whanyu1212/QuantRL-Lab — 2 PRs (2 closed w/o merge)</b></summary>
 
 | PR | Status | What I did | What went wrong | Mistake made (closed w/o merge) |
 |---|---|---|---|---|
 | [QuantRL-Lab#36](https://github.com/whanyu1212/QuantRL-Lab/pull/36) — `feat(observations): VolatilityObservationStrategy` | **Closed without merge** (`2026-07-01`, self-closed). | Added `VolatilityObservationStrategy` (`volatility_aware.py`, `+51/-0`) and `__init__.py` export (`+1/-0`), then in commit `284b0c9e` (`style: fix flake8 linting errors`) touched 19 files including 18 unrelated `examples/` and `src/` files (`+85/-24` total across 20 files). | Initial CI tripped on flake8 errors; commit `284b0c9e` modified 18 unrelated files despite the PR body claiming "Skipped running the formatter over legacy files". Owner `whanyu1212` replied on `2026-05-23` that they had been busy and might relax linting requirements, then gave no further review; no check-runs recorded on HEAD `9258f50304fe4e1b2780d41957b32f1f2cafda3f`. | Polluted a 2-file feature PR with formatting edits across 18 unrelated files (contradicting the PR description), and self-closed without a comment after ~6 weeks of no maintainer follow-up. |
 | [QuantRL-Lab#37](https://github.com/whanyu1212/QuantRL-Lab/pull/37) — `feat(data): yfinance crypto data fetcher` | **Closed without merge** (`2026-07-01`, self-closed). | Added `fetch_crypto_data()` using `yfinance` in `src/quantrl_lab/data/crypto.py` (`+39/-0`) and exported it from `src/quantrl_lab/data/__init__.py` (`+1/-0`, 2 commits). | Zero maintainer replies/reviews. On HEAD `10a98460`, check-runs show `Run Linting: failure`, `Run Tests: skipped`, `RL Framework Compatibility: skipped`, `deploy: success` — contradicting the author's comment on PR `#36` claiming "the Crypto fetcher one" should be "completely green now". | Claimed linting was fixed and CI was green when `Run Linting` still failed on HEAD `10a98460` (skipping tests), and self-closed without a closing note. |
 
-### `mrskashifali/ReasonOrbit` (3 PRs — collaborative)
+</details>
+
+<details>
+<summary><b>mrskashifali/ReasonOrbit — 3 PRs (3 merged, collaborative)</b></summary>
 
 | PR | Status | What I did | What went wrong | Mistake made (closed w/o merge) |
 |---|---|---|---|---|
@@ -87,14 +104,10 @@ Added a test verifying that `to_parquet` / `read_parquet` correctly round-trips 
 | [ReasonOrbit#2](https://github.com/mrskashifali/ReasonOrbit/pull/2) — `FEAT: Update frontend/backend logic and Admin.` | **Merged** (`2026-08-22` by `mrskashifali`, head `aditya`). | Updated frontend admin dashboard, services, routes, and types (`+1557/-306` across 7 files, 1 commit `b7b5fe8b`), including `dist/index.html` and `cloudflared-linux-amd64.deb`. | Committed binary package `reason-orbit-frontend/cloudflared-linux-amd64.deb` (`+0/-0`) and built artifact `dist/index.html`; PR body lists backend files (`schema.sql`, `db.js`, `trafficTracker.js`, `index.js`, `auth.js`, `adminController.js`, `authController.js`, `adminRoutes.js`) absent from the 7-file PR diff. 0 comments/reviews. | — |
 | [ReasonOrbit#3](https://github.com/mrskashifali/ReasonOrbit/pull/3) — `feat(community):` | **Merged** (`2026-09-02` by `mrskashifali`, head `aditya`). | Co-merged duplicate of PR `#1` carrying the exact same 2 commits (`4f90a263`, `9a80b919`) and 30 files (`+4472/-424`). | Truncated title (`feat(community): `) and body (` add members directory...……sub-groups...`); duplicate of PR `#1` resolving to identical merge commit `41a87fc6cf98ef4ce71e43615296f505b7a7c9c9` (merged 2s after `#1`). 0 comments/reviews. | — |
 
-### `GiTaDi-CrEaTe/repo-bleed` (2 PRs — own repo)
+</details>
 
-| PR | Status | What I did | What went wrong | Mistake made (closed w/o merge) |
-|---|---|---|---|---|
-| [repo-bleed#1](https://github.com/GiTaDi-CrEaTe/repo-bleed/pull/1) — `docs(ui): interactive browser demo` | **Merged** (`2026-05-22`, self-merged). | Added standalone static `index.html` (`+165/-0`, 1 commit `c5eae793`) simulating the CLI terminal output with mock keys for GitHub Pages. | None noted (self-merged ~2.5 min after opening; 0 comments/reviews). | — |
-| [repo-bleed#2](https://github.com/GiTaDi-CrEaTe/repo-bleed/pull/2) — `feat(core): native python nuke command` | **Merged** (`2026-05-22`, self-merged). | Added `bleed.py` (`+109/-0`, 1 commit `db3dff93`) with regex-based `stream_scan()` over `git log -p --all` and `nuke_target()` wrapping `git filter-branch --force --index-filter`. | No review friction (self-merged 12s after opening; 0 comments/reviews); minor doc discrepancy: PR body describes only `nuke` while `bleed.py` also adds `stream_scan()`. | — |
-
-### Issues Opened (5)
+<details>
+<summary><b>Issues Opened — 5 issues (2 open, 3 closed)</b></summary>
 
 | Issue | Status | Summary & Outcome |
 |---|---|---|
@@ -103,6 +116,8 @@ Added a test verifying that `to_parquet` / `read_parquet` correctly round-trips 
 | [pandas-dev/pandas#71918](https://github.com/pandas-dev/pandas/issues/71918) — `BUG: np.nan not masked in FloatingArray when Series initialized with dtype="Float64" from list containing strings` | **Closed** (`COMPLETED`, `2026-12-15` by `jbrockmendel`, closed by GiTaDi-CrEaTe's own merged PR `pandas#71952`). | Clean minimal reproducer and root-cause note split out from `pandas#66110` review; assigned to `GiTaDi-CrEaTe`; `zheng-guannan577` checked before duplicating and GiTaDi-CrEaTe confirmed active work. |
 | [scikit-learn#34032](https://github.com/scikit-learn/scikit-learn/issues/34032) — Silent `float32 -> float64` upcasting in `Pipeline([StandardScaler()])` | **Open** (labels `Bug`, `Needs Investigation`, 0 assignees, created `2026-05-17`, 4 comments). | Reported silent `float32 -> float64` upcasting in `Pipeline([StandardScaler()])` on `sklearn 1.8.0`. `ogrisel` (MEMBER, `2026-05-20`) said it looked like a consequence of `#12338`, suggested investigating chunked transforms, and added `Needs Investigation`. `GiTaDi-CrEaTe` (`2026-05-22`) offered to run `gen_batches`/`memory_profiler` benchmarks and report back (no follow-up posted). Two later commenters could not reproduce: `lcrmorin` (`2026-08-25`, clean `scikit-learn==1.8.0` locally and on Kaggle: `float32` preserved end-to-end) and `Higgs32584` (CONTRIBUTOR, `2026-10-06`, `sklearn 1.10.dev0`: "I do not achieve the silent upcast."). |
 | [QuantRL-Lab#38](https://github.com/whanyu1212/QuantRL-Lab/issues/38) — `SortinoRewardStrategy` / `DownsideRiskRewardStrategy` proposal | **Open** (no labels, 0 assignees, created `2026-05-19`, 0 comments). | Proposal for a `SortinoRewardStrategy`/`DownsideRiskRewardStrategy` implementing `BaseRewardStrategy` asking `@whanyu1212` whether MAR should be static or a rolling benchmark; no replies. |
+
+</details>
 
 <br>
 
