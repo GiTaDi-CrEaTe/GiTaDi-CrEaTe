@@ -18,15 +18,15 @@
 
 I'm a high-school student in India who enjoys understanding how things work and then trying to build them myself. My interests sit around computer science, AI/ML, deep learning, mathematics, systems engineering and space science.
 
-I like projects that make me think beyond the obvious solution: implementing algorithms from scratch, investigating numerical edge cases, building backend systems, experimenting with signals, or wiring up a physical prototype.
+I like projects that make me think beyond the obvious solution AND KEEPING ME UP ALL DAYYYY!!
 
-- 📍 Egra, West Bengal, India
-- 📚 Independently studying MIT OpenCourseWare — not affiliated with or enrolled at MIT
-- 🔎 Currently exploring: **6.042J, 18.06, 6.006, 6.046J, 6.041, 6.036, 6.867 and 6.034**
-- 🤝 Interested in thoughtful collaborations and technically challenging projects
-- 🛠️ Usually tinkering with a PC, a side project, or an idea that has become much bigger than planned
+-  Egra, West Bengal, India
+-  Independently studying MIT OpenCourseWare — not affiliated with or enrolled at MIT
+-  Currently exploring: **6.042J, 18.06, 6.006, 6.046J, 6.041, 6.036, 6.867 and 6.034**
+-  Interested in thoughtful collaborations and technically challenging projects
+-  Usually tinkering with a PC, a side project, or an idea that has become much bigger than planned
 
-> Unofficial long-term objective: build something worthy of a Tony Stark workshop. Still working on the arc reactor.
+> Unofficial long-term objective: build something worthy of a Tony Stark workshop AND MAYBE keep this a secret!! I'm ACTUALLY Tony Stark :)
 
 ## Things I've been building
 
@@ -36,13 +36,13 @@ A few projects I spend time on. The links go to the source, where the implementa
 
 A sharded in-memory key-value database built from scratch. It includes partitioned locking, binary-safe write-ahead logging with CRC32 checksums, bounded-memory LRU eviction, snapshot compaction, TTL expiry and RESP2/RESP3 support.
 
-The repository benchmark reports **1.137M+ GET ops/sec** and **762K+ SET ops/sec** on an Intel Core i3-6100 system (4 vCPUs). These are project benchmark results, not a universal performance claim.
+The repository benchmark reports **1.137M+ GET ops/sec** and **762K+ SET ops/sec** on an Intel Core i3-6100 system (4 vCPUs). 
 
 ### [Synth-Guard](https://github.com/GiTaDi-CrEaTe/synth-guard) · Python
 
 An experimental multimodal synthetic-media forensics project. It investigates biological signals (rPPG), spatial frequency artifacts (2D-DCT), audio spectral features, temporal continuity and container metadata.
 
-I'm interested in how these signals behave, where they fail, and whether combining them adds useful evidence. I don't present the prototype as a production-validated deepfake detector.
+I'm interested in how these signals behave, where they fail, and whether combining them adds useful evidence.
 
 ### [Interframe](https://github.com/GiTaDi-CrEaTe/interframe) · Python / Unreal Engine
 
@@ -81,7 +81,7 @@ A few merged contributions:
 - [LLVM #237571](https://github.com/llvm/llvm-project/pull/237571) — fixed a VectorCombine miscompilation involving poison selected by a shuffle mask.
 - [pandas #65647](https://github.com/pandas-dev/pandas/pull/65647) — added a Parquet UUID-writing regression test.
 
-I also have merged pull requests in my own **Repo-Bleed** repository: [#1](https://github.com/GiTaDi-CrEaTe/repo-bleed/pull/1) and [#2](https://github.com/GiTaDi-CrEaTe/repo-bleed/pull/2).
+
 
 <!-- PROFILE-STATS:START -->
 > Automatically refreshed every six hours by GitHub Actions (schedule delays are possible).
@@ -90,10 +90,8 @@ I also have merged pull requests in my own **Repo-Bleed** repository: [#1](https
 |:--:|:--:|:--:|:--:|:--:|
 | **11** | **21** | **6** | **4** | **11** |
 
-Merged PR breakdown: **4 upstream** · **2 in my own repositories**.
 <!-- PROFILE-STATS:END -->
 
-[Browse all my pull requests](https://github.com/pulls?q=is%3Apr+author%3AGiTaDi-CrEaTe) · [View open pull requests](https://github.com/pulls?q=is%3Apr+author%3AGiTaDi-CrEaTe+is%3Aopen) · [Stats updater workflow](https://github.com/GiTaDi-CrEaTe/GiTaDi-CrEaTe/actions/workflows/refresh-pr-stats.yml)
 
 ## Beyond code
 
@@ -105,17 +103,17 @@ Selected for ISRO's Young Scientist Programme and attended the programme at **Sa
 
 - ISRO/PIB reported 98,000 applications and 350 students selected for the 2025 programme.
 - My programme experience included exposure to solid-motor propellant chemistry, sounding-rocket telemetry systems and orbital mechanics.
-- I placed in the **top 3 performers at SDSC SHAR** (my cohort-level result).
+- I placed in the **top 3 performers at SDSC SHAR** 
 
 [Official YUVIKA 2025 programme announcement — Press Information Bureau](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2129653&lang=2&reg=48)
 
 **Astrophysics Space Camp — 2026 cohort**
 
-- **ICSC2026 leaderboard: 10th place.**
+**ICSC2026 leaderboard: 10th place.**
 
 ### Community and science outreach
 
-**Founder & Lead Administrator — Competitive Coding Collective**
+**Founder & Administrator — Competitive Coding Collective**
 
 Founded an invite-only, distributed community of **200+ programmers** across Discord and WhatsApp. The group focuses on peer learning, competitive programming, technical discussion and review of early-stage computer-science ideas.
 
@@ -127,15 +125,15 @@ Contribute to science outreach and educational initiatives, including the **Test
 
 Designed and prototyped embedded hardware systems for local problem-solving through ATL settings at government high schools and the Digha Science Centre Innovation Hub.
 
-### Founder projects
+### Projects (Although failed in some)
 
-**ReasonOrbit — Founder & Lead Architect**
+**ReasonOrbit — Founder**
 
-A skill-exchange marketplace built around mutual matching. My work includes the application architecture, JWT authentication, bcrypt password hashing, PostgreSQL, Prisma ORM, Next.js, React 19, Tailwind CSS and an email-notification pipeline.
+A skill-exchange marketplace built around mutual matching. My work includes the application architecture, JWT authentication, bcrypt password hashing, PostgreSQL, Prisma ORM, Next.js, React 19, Tailwind CSS and an email-notification pipeline.[ReasonOrbit](https://reasonorbit.com/) This has not been advertised by me much receiving around 100-200 users and I had to stop it because my domain subscription was ending.
 
-**GeoSphere — Founder & Lead Developer**
+**GeoSphere — Founder & Developer**
 
-A localized geospatial climate application. The project has been reported at **600+ users**; I worked on its application architecture and client-side performance, with attention to lower-resource devices.
+A localized geospatial climate application and also useful application for learning geography visually. The project has been reported at **600+ users** including my school and nearby places; I worked on its application architecture and client-side performance, with attention to lower-resource devices.
 
 ## Selected honours
 
@@ -153,11 +151,21 @@ A localized geospatial climate application. The project has been reported at **6
 **CISCE · Class of 2028 (expected)**
 
 - ICSE Class 10; continuing into the ISC Science stream.
-- Reported academic average: **97.4%** (latest reported school record; final Class 12 results are pending).
-- SAT preparation target: **1580–1600** — a projected/practice target, not an official score.
+- Reported academic average: **97.4%** at ICSE 9th and 10th. ISC Examinaions are yet to happen.
 - Independent MIT OpenCourseWare study in discrete mathematics, linear algebra, algorithms, probability, machine learning and related subjects.
 
+### Additional University-Level Independent Study
+
+I independently studied these free, publicly accessible university-level courses and learning resources beginning in Class 9:
+
+- **MIT 6.S191 — Introduction to Deep Learning:** Neural network architectures, computer vision, natural language processing and generative models.
+- **Carnegie Mellon 15-445 — Introduction to Database Systems:** Database architecture, storage engines, indexing, transaction processing, concurrency control and recovery.
+- **fast.ai — Practical Deep Learning for Coders:** Hands-on deep learning with PyTorch, computer vision, NLP and model deployment.
+
+These are independent learning resources, not university enrolments or academic credits.
+
 MIT OCW is open educational material; this is independent study and does not imply MIT enrolment, credit or endorsement.
+-
 
 ## Technical workbench
 
@@ -176,8 +184,9 @@ These are technologies I've used in projects, studied or experimented with. The 
 - **GitLab:** [@Adiiii](https://www.gitlab.com/Adiiii)
 - **Hashnode:** [adityajk.hashnode.dev](https://adityajk.hashnode.dev)
 
+NOTE- I mostly work in Github and I opened Hashnode and Gitlab recently so there is nothing mucg to find there! I will start working there soon!!
 ---
 
 <div align="center">
-  <sub>Built with curiosity, broken prototypes, too many tabs, and a lot of coffee-free late-night debugging.</sub>
+  <sub>That's all about me. Hope to work alongside a good project alongside you!!</sub>
 </div>
