@@ -1,192 +1,228 @@
 <div align="center">
-  <img src="https://github.com/GiTaDi-CrEaTe.png?size=144" width="112" alt="Adi's GitHub avatar" />
-  <h1>Hey, I'm Adi 👋</h1>
-  <p><strong>Student developer from Egra, West Bengal, India</strong></p>
-  <p>AI/ML · Systems · Mathematics · Open source · Hardware tinkering</p>
-  <p>
-    <a href="mailto:kar323834@gmail.com">Email</a> ·
-    <a href="https://github.com/GiTaDi-CrEaTe">GitHub</a> ·
-    <a href="https://www.gitlab.com/Adiiii">GitLab</a> ·
-    <a href="https://adityajk.hashnode.dev">Hashnode</a>
-  </p>
-  <p><em>Exploring ideas, building things from first principles, and occasionally disappearing into a debugging session.</em></p>
+ 
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,55:155e75,100:22d3ee&height=180&section=header&text=Hey%2C%20I%27m%20Adi&fontColor=ffffff&fontSize=46&fontAlignY=36" width="100%" alt="Hey, I'm Adi" />
+ 
+<img src="https://github.com/GiTaDi-CrEaTe.png?size=144" width="112" alt="Adi's GitHub avatar" />
+ 
+**Student developer from Egra, West Bengal, India**
+ 
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=18&pause=1200&color=22A7C4&center=true&vCenter=true&width=620&lines=Building+things+from+first+principles;AI%2FML+%C2%B7+Systems+%C2%B7+Mathematics" alt="Building things from first principles. AI/ML, systems, mathematics." />
+ 
+[![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:kar323834@gmail.com)
+[![GitLab](https://img.shields.io/badge/GitLab-FC6D26?style=for-the-badge&logo=gitlab&logoColor=white)](https://www.gitlab.com/Adiiii)
+ 
+![pandas](https://img.shields.io/badge/pandas-contributor-150458?style=flat-square&logo=pandas&logoColor=white)
+![LLVM](https://img.shields.io/badge/LLVM-contributor-262D3A?style=flat-square&logo=llvm&logoColor=white)
+ 
 </div>
-
----
-
-## A little about me
-
-I'm a high-school student in India who enjoys understanding how things work and then trying to build them myself. My interests sit around computer science, AI/ML, deep learning, mathematics, systems engineering and space science.
-
-I like projects that make me think beyond the obvious solution AND KEEPING ME UP ALL DAYYYY!!
-
--  Egra, West Bengal, India
--  Independently studying MIT OpenCourseWare — not affiliated with or enrolled at MIT
--  Currently exploring: **6.042J, 18.06, 6.006, 6.046J, 6.041, 6.036, 6.867 and 6.034**
--  Interested in thoughtful collaborations and technically challenging projects
--  Usually tinkering with a PC, a side project, or an idea that has become much bigger than planned
-
-> Unofficial long-term objective: build something worthy of a Tony Stark workshop AND MAYBE keep this a secret!! I'm ACTUALLY Tony Stark :)
-
+ 
+## `whoami`
+ 
+I'm a high-school student who enjoys understanding how things work and then trying to build them myself: computer science, AI/ML, deep learning, mathematics, systems engineering and space science. I like projects that make me think beyond the obvious solution AND KEEP ME UP ALL DAYYYY!!
+ 
+| | |
+|:--|:--|
+| 📍 **Base** | Egra, West Bengal, India |
+| 📚 **Exploring** | MIT OCW `6.042J` `18.06` `6.006` `6.046J` `6.041` `6.036` `6.867` `6.034` |
+| 💼 **Now** | CTO for sometimes then informally working at [Yarvix Studio](https://www.yarvixstudio.com/), an indie horror studio developing *Leave Alive* |
+| ⚙️ **Usually** | Tinkering with a PC, or a side project that got much bigger than planned |
+| 💬 **Open to** | Thoughtful collaborations and technically challenging projects |
+ 
+> [!NOTE]
+> Unofficial long-term objective: build something worthy of a Tony Stark workshop, AND MAYBE keep this a secret!! I'm ACTUALLY Tony Stark :)
+ 
 ## Things I've been building
-
-A few projects I spend time on. The links go to the source, where the implementation and limitations are documented.
-
-### [Aero-KV](https://github.com/GiTaDi-CrEaTe/aero-kv) · Go
-
-A sharded in-memory key-value database built from scratch. It includes partitioned locking, binary-safe write-ahead logging with CRC32 checksums, bounded-memory LRU eviction, snapshot compaction, TTL expiry and RESP2/RESP3 support.
-
-The repository benchmark reports **1.137M+ GET ops/sec** and **762K+ SET ops/sec** on an Intel Core i3-6100 system (4 vCPUs). 
-
-### [Synth-Guard](https://github.com/GiTaDi-CrEaTe/synth-guard) · Python
-
-An experimental multimodal synthetic-media forensics project. It investigates biological signals (rPPG), spatial frequency artifacts (2D-DCT), audio spectral features, temporal continuity and container metadata.
-
-I'm interested in how these signals behave, where they fail, and whether combining them adds useful evidence.
-
-### [Interframe](https://github.com/GiTaDi-CrEaTe/interframe) · Python / Unreal Engine
-
-An engine-aware continuity QA tool for Unreal Engine 5.8 Level Sequences. It combines Sequencer metadata and targeted render checks to investigate missing bindings, transform discontinuities, prop occlusion and visual regressions.
-
-Its README documents a **synthetic LEAVE_ALIVE benchmark**. The reported 1.00 F1 score belongs to that seeded testbed; it is not a claim of perfect detection on real production footage.
-
-### [CNN Compression: Pruning & INT8 Quantization](https://github.com/GiTaDi-CrEaTe/Compressing-Convolutional-Neural-Networks-for-Offline-Educational-Deployment) · Python / TensorFlow Lite
-
-A controlled MNIST experiment comparing a baseline CNN, magnitude pruning and full-integer post-training quantization. The repository reports **98.78% test accuracy** for the combined pruned + INT8 model and a **3.64× smaller model file** than the FP32 baseline.
-
-### [Obsidian Proxy](https://github.com/GiTaDi-CrEaTe/obsidian-proxy) · Go
-
-A Layer 7 HTTP reverse proxy and load balancer. The project explores Smooth Weighted Round-Robin routing, concurrent backend health checks and recovery of unavailable nodes.
-
-### [Zero-Log](https://github.com/GiTaDi-CrEaTe/zero-log) · JavaScript / React
-
-A browser-based, privacy-first log analysis tool. It parses log data locally and uses rule-based heuristics, request-volume thresholds and user-agent patterns to help surface suspicious activity.
-
-### [Repo-Bleed](https://github.com/GiTaDi-CrEaTe/repo-bleed) · Python
-
-A Git-history secret scanner that streams commit-patch data and checks it against credential-detection patterns. The project also explores Git history rewriting; destructive operations require careful review and backups.
-
-### [MIT-OCW Portfolio](https://github.com/GiTaDi-CrEaTe/MIT-OCW-Portfolio) · Python / Mathematics
-
-Independent study based on MIT OpenCourseWare materials. I implement algorithms from scratch and investigate what happens when mathematical guarantees meet floating-point arithmetic, finite precision and real computational constraints.
-
+ 
+<table>
+<tr>
+<td width="50%" valign="top">
+ 
+### [Aero-KV](https://github.com/GiTaDi-CrEaTe/aero-kv)
+[![Go CI](https://github.com/GiTaDi-CrEaTe/aero-kv/actions/workflows/go.yml/badge.svg)](https://github.com/GiTaDi-CrEaTe/aero-kv/actions/workflows/go.yml)
+![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white)
+ 
+Sharded in-memory key-value database from scratch: partitioned locking, WAL with CRC32, LRU eviction, snapshots, TTL, RESP2/RESP3.
+ 
+Repo benchmark: **1.137M+ GET/s**, **762K+ SET/s** on an i3-6100 (4 vCPUs).
+ 
+</td>
+<td width="50%" valign="top">
+ 
+### [Interframe](https://github.com/GiTaDi-CrEaTe/interframe)
+[![CI](https://github.com/GiTaDi-CrEaTe/interframe/actions/workflows/ci.yml/badge.svg)](https://github.com/GiTaDi-CrEaTe/interframe/actions/workflows/ci.yml)
+![Unreal](https://img.shields.io/badge/Unreal_5.8-0E1128?style=flat-square&logo=unrealengine&logoColor=white)
+ 
+Continuity QA for Unreal Level Sequences: missing bindings, transform jumps, prop occlusion, visual regressions.
+ 
+Scores 1.00 F1 on its **synthetic** LEAVE_ALIVE testbed, not a claim about production footage.
+ 
+</td>
+</tr>
+<tr>
+<td valign="top">
+ 
+### [Synth-Guard](https://github.com/GiTaDi-CrEaTe/synth-guard)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Experimental](https://img.shields.io/badge/status-experimental-orange?style=flat-square)
+ 
+Synthetic-media forensics using rPPG, 2D-DCT, audio features, temporal continuity and metadata. I want to know where these signals fail, and whether combining them helps.
+ 
+</td>
+<td valign="top">
+ 
+### [CNN Compression](https://github.com/GiTaDi-CrEaTe/Compressing-Convolutional-Neural-Networks-for-Offline-Educational-Deployment)
+![TFLite](https://img.shields.io/badge/TensorFlow_Lite-FF6F00?style=flat-square&logo=tensorflow&logoColor=white)
+ 
+Pruning and INT8 quantization on MNIST: **98.78% test accuracy** with a model file **3.64× smaller** than the FP32 baseline.
+ 
+</td>
+</tr>
+<tr>
+<td valign="top">
+ 
+### [Obsidian Proxy](https://github.com/GiTaDi-CrEaTe/obsidian-proxy)
+![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white)
+ 
+Layer 7 reverse proxy and load balancer: smooth weighted round-robin, concurrent health checks, node recovery.
+ 
+</td>
+<td valign="top">
+ 
+### [Zero-Log](https://github.com/GiTaDi-CrEaTe/zero-log)
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+ 
+Privacy-first log analysis in the browser. Parses locally and flags suspicious activity with heuristics.
+ 
+</td>
+</tr>
+<tr>
+<td valign="top">
+ 
+### [Repo-Bleed](https://github.com/GiTaDi-CrEaTe/repo-bleed)
+[![CI](https://github.com/GiTaDi-CrEaTe/repo-bleed/actions/workflows/python-package-conda.yml/badge.svg)](https://github.com/GiTaDi-CrEaTe/repo-bleed/actions/workflows/python-package-conda.yml)
+ 
+Git-history secret scanner that streams commit patches. Also explores history rewriting (review carefully and back up first).
+ 
+</td>
+<td valign="top">
+ 
+### [MIT-OCW Portfolio](https://github.com/GiTaDi-CrEaTe/MIT-OCW-Portfolio)
+![Math](https://img.shields.io/badge/Python_%2B_Math-4B5563?style=flat-square)
+ 
+Algorithms from scratch, and what happens when mathematical guarantees meet floating-point reality.
+ 
+</td>
+</tr>
+</table>
+ 
 ## Open-source contributions
-
-I enjoy working on unfamiliar codebases, reading existing implementations and investigating bugs that often sit at the boundary between mathematical assumptions and software behaviour.
-
-A few merged contributions:
-
-- [pandas #66110](https://github.com/pandas-dev/pandas/pull/66110) — fixed a `to_numeric` dtype-backend issue involving NaN and nullable values.
-- [pandas #71952](https://github.com/pandas-dev/pandas/pull/71952) — fixed NaN masking behaviour in `FloatingArray` initialization.
-- [LLVM #237571](https://github.com/llvm/llvm-project/pull/237571) — fixed a VectorCombine miscompilation involving poison selected by a shuffle mask.
-- [pandas #65647](https://github.com/pandas-dev/pandas/pull/65647) — added a Parquet UUID-writing regression test.
-
-
-
+ 
+| Project | PR | What it did |
+|:--|:--:|:--|
+| **LLVM** | [#237571](https://github.com/llvm/llvm-project/pull/237571) | Fixed a VectorCombine miscompilation: poison selected by a shuffle mask |
+| **pandas** | [#71952](https://github.com/pandas-dev/pandas/pull/71952) | Fixed NaN masking in `FloatingArray` initialization |
+| **pandas** | [#66110](https://github.com/pandas-dev/pandas/pull/66110) | Fixed a `to_numeric` dtype-backend issue with NaN and nullable values |
+| **pandas** | [#65647](https://github.com/pandas-dev/pandas/pull/65647) | Added a Parquet UUID-writing regression test |
+ 
 <!-- PROFILE-STATS:START -->
 > Automatically refreshed every six hours by GitHub Actions (schedule delays are possible).
-
+ 
 | Public repositories | Authored PRs | Merged | Open | Closed, not merged |
 |:--:|:--:|:--:|:--:|:--:|
 | **11** | **21** | **6** | **4** | **11** |
-
+ 
 <!-- PROFILE-STATS:END -->
-
-
-## Beyond code
-
-### Space science
-
-**ISRO YUVIKA 2025 — Scholar**
-
-Selected for ISRO's Young Scientist Programme and attended the programme at **Satish Dhawan Space Centre (SDSC SHAR), Sriharikota**.
-
-- ISRO/PIB reported 98,000 applications and 350 students selected for the 2025 programme.
-- My programme experience included exposure to solid-motor propellant chemistry, sounding-rocket telemetry systems and orbital mechanics.
-- I placed in the **top 3 performers at SDSC SHAR** 
-
-[Official YUVIKA 2025 programme announcement — Press Information Bureau](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2129653&lang=2&reg=48)
-
-**Astrophysics Space Camp — 2026 cohort**
-
-**ICSC2026 leaderboard: 10th place.**
-
-### Community and science outreach
-
-**Founder & Administrator — Competitive Coding Collective**
-
-Founded an invite-only, distributed community of **200+ programmers** across Discord and WhatsApp. The group focuses on peer learning, competitive programming, technical discussion and review of early-stage computer-science ideas.
-
-**Core Youth Leader — [Egra Organisation for the Cultivation of Science (OCS)](https://www.egraocs.in/)**
-
-Contribute to science outreach and educational initiatives, including the **Test for Scientific Taste (TST)**, a state-level science aptitude examination. The organisation's reported cumulative outreach includes **3,000+ lectures and 300+ workshops**; these are organisation-wide figures, not events delivered by me individually.
-
-**Student Creator — Atal Tinkering Labs & Digha Science Centre Innovation Hub**
-
-Designed and prototyped embedded hardware systems for local problem-solving through ATL settings at government high schools and the Digha Science Centre Innovation Hub.
-
-### Projects (Although failed in some)
-
-**ReasonOrbit — Founder**
-
-A skill-exchange marketplace built around mutual matching. My work includes the application architecture, JWT authentication, bcrypt password hashing, PostgreSQL, Prisma ORM, Next.js, React 19, Tailwind CSS and an email-notification pipeline.[ReasonOrbit](https://reasonorbit.com/) This has not been advertised by me much receiving around 100-200 users and I had to stop it because my domain subscription was ending.
-
-**GeoSphere — Founder & Developer**
-
-A localized geospatial climate application and also useful application for learning geography visually. The project has been reported at **600+ users** including my school and nearby places; I worked on its application architecture and client-side performance, with attention to lower-resource devices.
-
-## Selected honours
-
-- **National Winner** — INSPIRE Awards–MANAK, Department of Science & Technology, Government of India.
-- **4th place** — Eastern India Science & Engineering Fair, a seven-state regional competition.
-- **Silver Medalist** — West Bengal State Science & Engineering Fair.
-- **Bronze Medalist** — State-Level Quantum Computing Seminar.
-- **11-time champion** — interschool science and technology competitions.
-- **5-time District Champion** — District Science Seminar and INSTICUM competitions.
-- **Winner** — The Telegraph Awards.
-- **Grand Winner** — Kalyan Bharti Award.
-
-## Education & independent study
-
-**CISCE · Class of 2028 (expected)**
-
-- ICSE Class 10; continuing into the ISC Science stream.
-- Reported academic average: **97.4%** at ICSE 9th and 10th. ISC Examinaions are yet to happen.
-- Independent MIT OpenCourseWare study in discrete mathematics, linear algebra, algorithms, probability, machine learning and related subjects.
-
-### Additional University-Level Independent Study
-
-I independently studied these free, publicly accessible university-level courses and learning resources beginning in Class 9:
-
-- **MIT 6.S191 — Introduction to Deep Learning:** Neural network architectures, computer vision, natural language processing and generative models.
-- **Carnegie Mellon 15-445 — Introduction to Database Systems:** Database architecture, storage engines, indexing, transaction processing, concurrency control and recovery.
-- **fast.ai — Practical Deep Learning for Coders:** Hands-on deep learning with PyTorch, computer vision, NLP and model deployment.
-
-These are independent learning resources, not university enrolments or academic credits.
-
-MIT OCW is open educational material; this is independent study and does not imply MIT enrolment, credit or endorsement.
--
-
-## Technical workbench
-
-These are technologies I've used in projects, studied or experimented with. The linked repositories show where particular tools appear; this is not a claim of equal proficiency across the list.
-
-- **Languages:** Python, Go, JavaScript, TypeScript, C, C++, Java, Bash.
-- **AI, data & signal processing:** TensorFlow, TensorFlow Lite, NumPy, SciPy, OpenCV, Librosa, PyTorch, Hugging Face.
-- **Web & backend:** React, Next.js, Vite, Node.js, FastAPI, Tailwind CSS, PostgreSQL, Prisma, MySQL, Supabase, GraphQL.
-- **Systems & infrastructure:** Linux, Git, Docker, Kubernetes, TCP networking, concurrency, write-ahead logging, caching and LRU data structures.
-- **Creative & hardware tools:** Unreal Engine 5.8, Arduino, Raspberry Pi, Figma, Photoshop and After Effects.
-
-## Find me elsewhere
-
-- **Email:** [kar323834@gmail.com](mailto:kar323834@gmail.com)
-- **GitHub:** [@GiTaDi-CrEaTe](https://github.com/GiTaDi-CrEaTe)
-- **GitLab:** [@Adiiii](https://www.gitlab.com/Adiiii)
-- **Hashnode:** [adityajk.hashnode.dev](https://adityajk.hashnode.dev)
-
-NOTE- I mostly work in Github and I opened Hashnode and Gitlab recently so there is nothing mucg to find there! I will start working there soon!!
----
-
+ 
 <div align="center">
-  <sub>That's all about me. Hope to work alongside a good project alongside you!!</sub>
+ 
+<img src="https://raw.githubusercontent.com/GiTaDi-CrEaTe/GiTaDi-CrEaTe/main/profile-3d-contrib/profile-night-rainbow.svg" width="100%" alt="3D contribution graph" />
+ 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GiTaDi-CrEaTe/GiTaDi-CrEaTe/output/github-contribution-grid-snake-dark.svg" />
+  <img src="https://raw.githubusercontent.com/GiTaDi-CrEaTe/GiTaDi-CrEaTe/output/github-contribution-grid-snake.svg" alt="Snake eating my contribution graph" />
+</picture>
+ 
+[![Snake](https://github.com/GiTaDi-CrEaTe/GiTaDi-CrEaTe/actions/workflows/snake.yml/badge.svg)](https://github.com/GiTaDi-CrEaTe/GiTaDi-CrEaTe/actions/workflows/snake.yml)
+[![PR stats](https://github.com/GiTaDi-CrEaTe/GiTaDi-CrEaTe/actions/workflows/refresh-pr-stats.yml/badge.svg)](https://github.com/GiTaDi-CrEaTe/GiTaDi-CrEaTe/actions/workflows/refresh-pr-stats.yml)
+ 
 </div>
+ 
+## Technical workbench
+ 
+<div align="center">
+<img src="https://skillicons.dev/icons?i=python,go,js,ts,c,cpp,java,bash,tensorflow,pytorch,opencv,react,nextjs,vite,nodejs,fastapi,tailwind,postgres,prisma,mysql,supabase,graphql,linux,git,docker,kubernetes,unreal,arduino,raspberrypi,figma,ps,ae&perline=8" alt="Python, Go, JavaScript, TypeScript, C, C++, Java, Bash, TensorFlow, PyTorch, OpenCV, React, Next.js, Vite, Node.js, FastAPI, Tailwind, PostgreSQL, Prisma, MySQL, Supabase, GraphQL, Linux, Git, Docker, Kubernetes, Unreal Engine, Arduino, Raspberry Pi, Figma, Photoshop, After Effects" />
+</div>
+ 
+Also: TensorFlow Lite, NumPy, SciPy, Librosa, Hugging Face, TCP networking, concurrency, write-ahead logging and caching. Things I've used or studied, not all to the same depth.
+ 
+## Beyond code
+ 
+### Space science and related CS
+ 
+**ISRO YUVIKA 2025 Scholar**, Satish Dhawan Space Centre, Sriharikota
+- One of 350 students selected from 98,000 applications ([PIB announcement](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2129653&lang=2&reg=48))
+- Exposure to solid-motor propellant chemistry, sounding-rocket telemetry and orbital mechanics
+- Placed in the **top 3 performers at SDSC SHAR**, among the 50 students selected to go there
+ 
+**Astrophysics Space Camp, 2026 cohort** (Genex, Bengaluru)
+- One of 30 students selected from across India
+- **10th on the ICSC2026 leaderboard**
+- 10th on Runtime leaderboard, global stage of ICSC 2026
+ 
+### Community
+ 
+| Role | Where | What |
+|:--|:--|:--|
+| Founder & Admin | Competitive Coding Collective | Invite-only community of **200+ programmers** for peer learning, CP and idea review |
+| Core Youth Leader | [Egra OCS](https://www.egraocs.in/) | Science outreach, including the state-level TST exam. The organisation reports 3,000+ lectures and 300+ workshops overall in the last few years all over west Bengal rural and urban areas |
+| Student Creator | Atal Tinkering Labs & Digha Science Centre | Embedded hardware prototypes for local problems |
+ 
+### Ventures (some didn't make it)
+ 
+- **ReasonOrbit** (founder): skill-exchange marketplace with mutual matching, built on Next.js, React 19, PostgreSQL, Prisma, JWT and bcrypt. Reached around 100–200 users with little promotion; stopped as the domain subscription was ending.
+- **GeoSphere** (founder & developer): localized geospatial climate app, also handy for learning geography visually. **600+ users** reported, including my school and nearby places.
+ 
+## Selected honours
+ 
+| Result | Competition |
+|:--|:--|
+| National Winner | INSPIRE Awards–MANAK, DST, Government of India |
+| 4th place | Eastern India Science & Engineering Fair (seven states) |
+| Silver | West Bengal State Science & Engineering Fair |
+| Bronze | State-Level Quantum Computing Seminar |
+| 11× champion | Interschool science and technology competitions |
+| 5× District Champion | District Science Seminar and INSTICUM |
+| Winner | The Telegraph Awards |
+| Grand Winner | Kalyan Bharti Award |
+ 
+## Education & independent study
+ 
+**CISCE, Class of 2028 (expected).** ICSE Class 10, continuing into ISC Science. Reported average **97.4%** across ICSE 9th and 10th; ISC exams are yet to happen.
+ 
+<details>
+<summary><b>Things I've studied on my own since Class 9</b></summary>
+<br />
+ 
+| Course | Topics |
+|:--|:--|
+| MIT OpenCourseWare | Discrete math, linear algebra, algorithms, probability, ML |
+| MIT 6.S191 | Neural networks, vision, NLP, generative models |
+| CMU 15-445 | Storage engines, indexing, transactions, concurrency, recovery |
+| fast.ai | Practical deep learning with PyTorch, deployment |
+ 
+Free public resources studied independently. No enrolment, credit, affiliation or endorsement implied.
+ 
+</details>
+ 
+---
+ 
+<div align="center">
+ 
+I mostly work on GitHub. My GitLab and Hashnode are new and still quiet, but not for long!
+ 
+**Hope to work alongside you on a good project!**
+ 
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:22d3ee,45:155e75,100:0f172a&height=100&section=footer" width="100%" alt="" />
+ 
+</div>
+ 
