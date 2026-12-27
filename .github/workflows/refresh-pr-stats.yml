@@ -54,10 +54,6 @@ jobs:
               github.rest.users.getByUsername({ username: login })
             ]);
 
-            const refreshedAt = new Date().toISOString()
-              .replace("T", " ")
-              .replace(/\.\d{3}Z$/, " UTC");
-
             const start = "<!-- PROFILE-STATS:START -->";
             const end = "<!-- PROFILE-STATS:END -->";
 
