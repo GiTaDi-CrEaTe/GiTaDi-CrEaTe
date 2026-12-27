@@ -164,7 +164,9 @@ flowchart LR
 
 | Public repositories | Authored PRs | Merged | Open | Closed, not merged |
 |:--:|:--:|:--:|:--:|:--:|
-| **11** | **21** | **6** | **4** | **11** |
+| **11** | **23** | **8** | **4** | **11** |
+
+Merged PR breakdown: **4 upstream** · **4 in my own repositories**.
 
 <!-- PROFILE-STATS:END -->
 
