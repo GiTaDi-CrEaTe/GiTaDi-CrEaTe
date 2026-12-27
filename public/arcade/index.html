@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arc Reactor</title>
+<style>body{margin:0;background:#0f172a;color:#e2e8f0;font:16px system-ui;text-align:center;padding:24px}
+#g{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;max-width:360px;margin:16px auto}
+button{aspect-ratio:1;background:#1e293b;border:0;border-radius:8px;padding:0;cursor:pointer}
+path{stroke:#64748b;stroke-width:14;fill:none}.on path{stroke:#22d3ee}#n{aspect-ratio:auto;padding:10px 18px;color:#e2e8f0}</style>
+<h1>Arc Reactor</h1><p>Tap tiles to rotate them. Carry power from the left edge of the top-left tile to the right edge of the bottom-right tile.</p>
+<div id="g"></div><p id="s" aria-live="polite"></p><button id="n">New puzzle</button>
+<script>
+const g=document.getElementById('g'),s=document.getElementById('s'),D=[[1,0,-1,4],[2,1,0,8],[4,0,1,1],[8,-1,0,2]];
+let t,moves;
+const rot=m=>((m<<1)|(m>>3))&15;
+function make(){t=Array.from({length:16},()=>[5,3][Math.random()*2|0]);
+let x=0,y=0,from=8;while(true){const end=x==3&&y==3;const out=end?2:(x<3&&(y==3||Math.random()<.5))?2:4;t[y*4+x]=from|out;if(end)break;if(out==2){x++;from=8}else{y++;from=1}}
+t=t.map(m=>{for(let r=Math.random()*4|0;r--;)m=rot(m);return m});moves=0;draw()}
+function lit(){const seen=new Set(),q=t[0]&8?[0]:[];q.forEach(i=>seen.add(i));
+while(q.length){const i=q.pop(),x=i%4,y=i>>2;for(const[b,dx,dy,o]of D){const X=x+dx,Y=y+dy,j=Y*4+X;if(t[i]&b&&X>=0&&X<4&&Y>=0&&Y<4&&t[j]&o&&!seen.has(j)){seen.add(j);q.push(j)}}}return seen}
+function draw(){const on=lit(),win=on.has(15)&&t[15]&2;g.innerHTML='';
+t.forEach((m,i)=>{const b=document.createElement('button');b.className=on.has(i)?'on':'';b.ariaLabel='Rotate tile '+(i+1);
+const d=D.filter(a=>m&a[0]).map(a=>`M50 50L${50+a[1]*50} ${50+a[2]*50}`).join('');
+b.innerHTML=`<svg viewBox="0 0 100 100"><path d="${d}"/></svg>`;b.disabled=win;b.onclick=()=>{t[i]=rot(t[i]);moves++;draw()};g.append(b)});
+s.textContent=win?`Reactor online in ${moves} moves!`:`Moves: ${moves}`}
+document.getElementById('n').onclick=make;make();
+</script></html>

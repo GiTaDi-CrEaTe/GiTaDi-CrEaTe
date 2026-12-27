@@ -1,34 +1,28 @@
 name: Generate Snake Animation
-
 on:
-  schedule:
-    - cron: "0 0 * * *" 
+  schedule: [{cron: "0 0 * * *"}]
   workflow_dispatch:
   push:
-    branches:
-    - main
-
-# 🔓 THE FIX: Grant the action permission to push code
+    branches: [main]
+    paths: [".github/workflows/snake.yml"]
 permissions:
   contents: write
-
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    
+    timeout-minutes: 15
     steps:
-      - name: Generate github-contribution-grid-snake.svg
-        uses: Platane/snk/svg-only@v3
+      - uses: abozanona/pacman-contribution-graph@bc7765a57df09cd9ad4fafa082319d91fbc6bd68
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          games: pacman,breakout,galaga,minesweeper
+      - uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
             dist/github-contribution-grid-snake.svg
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark
-
-      - name: Push to output branch
-        # 🚀 THE FIX: Bumped to v4 to clear the Node.js 20 warning
-        uses: crazy-max/ghaction-github-pages@v4
+      - uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
           build_dir: dist

@@ -1,0 +1,26 @@
+name: Connect 4
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: write
+  issues: write
+concurrency: connect4
+jobs:
+  move:
+    if: startsWith(github.event.issue.title, 'c4|')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/connect4.py
+        env:
+          TITLE: ${{ github.event.issue.title }}
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add README.md connect4
+          git diff --cached --quiet || (git commit -m "Connect 4 move" && git pull --rebase && git push)
+      - run: gh issue close "$N" --repo "$GITHUB_REPOSITORY" --comment "Processed. Check the board on the profile."
+        env:
+          GH_TOKEN: ${{ github.token }}
+          N: ${{ github.event.issue.number }}
