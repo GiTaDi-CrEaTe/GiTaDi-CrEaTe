@@ -136,6 +136,7 @@ Algorithms from scratch, and what happens when mathematical guarantees meet floa
 |:--:|:--:|:--:|:--:|:--:|
 | **11** | **23** | **8** | **4** | **11** |
 
+Merged PR breakdown: **4 upstream** · **4 in my own repositories**.
 
 <!-- PROFILE-STATS:END -->
 
