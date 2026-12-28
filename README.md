@@ -119,36 +119,6 @@ Algorithms from scratch, and what happens when mathematical guarantees meet floa
 
 <img src="assets/aero-kv.svg" width="49%" alt="Aero-KV: 1.137M+ GET and 762K+ SET operations per second" /> <img src="assets/cnn-size.svg" width="49%" alt="Pruned INT8 model is 3.64 times smaller than FP32" />
 
-<details>
-<summary><b>How a write moves through Aero-KV (simplified)</b></summary>
-
-The write path below shows the TCP/RESP flow with WAL enabled: a mutation is appended to the WAL before the sharded in-memory update. Snapshot compaction is an explicit `DB.Compact()` operation, not a step on every write.
-
-```mermaid
-flowchart LR
-  C[Client] --> R[TCP server / RESP2-RESP3 parser]
-  R --> W[Append mutation to WAL]
-  W --> H[Hash key and select shard]
-  H --> L[Acquire shard mutex]
-  L --> M[Update in-memory LRU]
-  M -. "Explicit DB.Compact()" .-> S[Snapshot active entries]
-  S --> T[Write temporary WAL, fsync, atomic replace]
-```
-
-</details>
-
-<details>
-<summary><b>My study map</b></summary>
-
-```mermaid
-flowchart LR
-  A((Study)) --> B[Math: 6.042J, 18.06, 6.041]
-  A --> C[Algorithms: 6.006, 6.046J]
-  A --> D[AI/ML: 6.034, 6.036, 6.867, 6.S191]
-  A --> E[Systems: CMU 15-445]
-```
-
-</details>
 
 ## Open-source contributions
 
@@ -166,7 +136,6 @@ flowchart LR
 |:--:|:--:|:--:|:--:|:--:|
 | **11** | **23** | **8** | **4** | **11** |
 
-Merged PR breakdown: **4 upstream** · **4 in my own repositories**.
 
 <!-- PROFILE-STATS:END -->
 
@@ -262,7 +231,7 @@ Pick a column, then submit the issue that opens. The board updates after the wor
 
 </div>
 
-## Technical workbench
+## Technical stack
 
 <div align="center">
 <img src="https://skillicons.dev/icons?i=python,go,js,ts,c,cpp,java,bash,tensorflow,pytorch,opencv,react,nextjs,vite,nodejs,fastapi,tailwind,postgres,prisma,mysql,supabase,graphql,linux,git,docker,kubernetes,unreal,arduino,raspberrypi,figma,ps,ae&perline=8" alt="Python, Go, JavaScript, TypeScript, C, C++, Java, Bash, TensorFlow, PyTorch, OpenCV, React, Next.js, Vite, Node.js, FastAPI, Tailwind, PostgreSQL, Prisma, MySQL, Supabase, GraphQL, Linux, Git, Docker, Kubernetes, Unreal Engine, Arduino, Raspberry Pi, Figma, Photoshop, After Effects" />
@@ -270,49 +239,7 @@ Pick a column, then submit the issue that opens. The board updates after the wor
 
 Also: TensorFlow Lite, NumPy, SciPy, Librosa, Hugging Face, TCP networking, concurrency, write-ahead logging and caching. Things I've used or studied, not all to the same depth.
 
-## Beyond code
 
-### Space science and related CS
-
-**ISRO YUVIKA 2025 Scholar**, Satish Dhawan Space Centre, Sriharikota
-- One of 350 students selected from 98,000 applications ([PIB announcement](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2129653&lang=2&reg=48))
-- Exposure to solid-motor propellant chemistry, sounding-rocket telemetry and orbital mechanics
-- Placed in the **top 3 performers at SDSC SHAR**, among the 50 students selected to go there
-
-**Astrophysics Space Camp, 2026 cohort** (Genex, Bengaluru)
-- One of 30 students selected from across India
-- **10th on the ICSC2026 leaderboard**
-- 10th on Runtime leaderboard, global stage of ICSC 2026
-
-### Community
-
-| Role | Where | What |
-|:--|:--|:--|
-| Founder & Admin | Competitive Coding Collective | Invite-only community of **200+ programmers** for peer learning, CP and idea review |
-| Core Youth Leader | [Egra OCS](https://www.egraocs.in/) | Science outreach, including the state-level TST exam. The organisation reports 3,000+ lectures and 300+ workshops overall |
-| Student Creator | Atal Tinkering Labs & Digha Science Centre | Embedded hardware prototypes for local problems |
-
-### Ventures (some didn't make it)
-
-- **ReasonOrbit** (founder): skill-exchange marketplace with mutual matching, built on Next.js, React 19, PostgreSQL, Prisma, JWT and bcrypt. Reached around 100–200 users with little promotion; stopped as the domain subscription was ending.
-- **GeoSphere** (founder & developer): localized geospatial climate app, also handy for learning geography visually. **600+ users** reported, including my school and nearby places.
-
-## Selected honours
-
-| Result | Competition |
-|:--|:--|
-| National Winner | INSPIRE Awards–MANAK, DST, Government of India |
-| 4th place | Eastern India Science & Engineering Fair (seven states) |
-| Silver | West Bengal State Science & Engineering Fair |
-| Bronze | State-Level Quantum Computing Seminar |
-| 11× champion | Interschool science and technology competitions |
-| 5× District Champion | District Science Seminar and INSTICUM |
-| Winner | The Telegraph Awards |
-| Grand Winner | Kalyan Bharti Award |
-
-## Education & independent study
-
-**CISCE, Class of 2028 (expected).** ICSE Class 10, continuing into ISC Science. Reported average **97.4%** across ICSE 9th and 10th; ISC exams are yet to happen.
 
 <details>
 <summary><b>Things I've studied on my own since Class 9</b></summary>
