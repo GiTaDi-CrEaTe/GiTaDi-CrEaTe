@@ -26,7 +26,7 @@ I'm a high-school student who enjoys understanding how things work and then tryi
 | 📚 **Exploring** | MIT OCW `6.042J` `18.06` `6.006` `6.046J` `6.041` `6.036` `6.867` `6.034` |
 | 💼 **Now** | Briefly CTO, now working informally with [Yarvix Studio](https://www.yarvixstudio.com/), an indie horror studio developing *Leave Alive* |
 | ⚙️ **Usually** | Tinkering with a PC, or a side project that got much bigger than planned |
-| 💬 **Open to** | Thoughtful collaborations and technically challenging projects |
+| 💬 **Open to** | Collaborations and challenging projects |
 
 > [!NOTE]
 > Unofficial long-term objective: build something worthy of a Tony Stark workshop, AND MAYBE keep this a secret!! I'm ACTUALLY Tony Stark :)
